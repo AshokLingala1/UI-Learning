@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <title>Instagram</title>
+  </head>
+  <body>
+      <p>Follow My Instagram Page</p>
+      <button onclick="
+        follow();" class="js-follow">Follow</button>
+  </body>
+
+  <script>
+      function follow(){
+        const buttonElement = document.querySelector('.js-follow');
+
+        if(buttonElement.innerText === 'Follow'){
+          buttonElement.innerHTML = 'Following';
+        }else{
+          buttonElement.innerHTML = 'Follow'
+        }
+      }
+  </script>
+</html>

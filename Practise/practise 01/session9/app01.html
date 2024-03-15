@@ -1,0 +1,32 @@
+<html>
+  <head>
+
+  </head>
+  <body>
+    <button onclick="toss('head')" class="js-heads">Head</button>
+    <button  onclick="toss('tails')" class="js-tails">Tails</button>
+    <p class="js-toss"></p>
+   <script>
+      let tossconi='';
+      let playerMove='';
+     
+      function toss(event){
+      if(event=='tails'){
+          playerMove='tails'
+      }else{
+        playerMove='heads'
+      }
+      //console.log(playerMove);
+
+      const random=Math.random();
+        if(random>=0 && random<1/5){
+            tossconi='Head';
+        }else if(random>=1/5 && random<1){
+            tossconi='Tails';
+        }}
+        
+
+      
+   </script> 
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock-Paper-Scisor</title>
+</head>
+<body>
+  <h1>Select Your Oprion</h1>
+  
+      <button onclick="
+              playGame('rock');
+      ">Rock</button>
+      
+      <button onclick="
+            playGame('paper');
+      ">Paper</button>
+      
+      <button onclick="
+            playGame('scisor');     
+      ">Scisor</button>
+
+</body>
+    <script>
+    function playGame(playerMove){
+      const compNum = getComputVal();
+      console.log(compNum);
+      let result ='';
+        if(playerMove==='rock'){
+
+          if(compNum === 'rock'){
+              result='Tie';
+            }else if(compNum === 'scisor'){
+              result='Won';
+            }else if(compNum === 'paper'){
+              result='lost'
+            }
+            
+          }
+        if(playerMove==='paper'){
+         if(compNum === 'paper'){
+           result='Tie';
+         }else if(compNum === 'rock'){
+           result='Won';
+         }else if(compNum === 'scisor'){
+           result='lost'
+         }
+        }
+        if(playerMove==='scisor'){
+            if(compNum === 'scisor'){
+              result='Tie';
+            }else if(compNum === 'paper'){
+              result='Won';
+            }else if(compNum === 'rock'){
+              result='lost'
+            }
+        }
+
+        alert(`You selected ${playerMove} and Computer selected ${compNum} and You ${result}`);
+      } 
+     
+    function getComputVal(){
+        const randNum=Math.random();
+        console.log(randNum);
+        let compNum='';
+            if(randNum >=0 && randNum < 1/3){
+              compNum='rock';
+            }else if(randNum >= 1/3 && randNum <2/3){
+              compNum='paper';
+            }else if(randNum >=2/3 && randNum < 1){
+              compNum='scisor';
+            }
+        return compNum;
+      }
+    </script>
+
+</html>

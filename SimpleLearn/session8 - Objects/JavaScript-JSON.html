@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <title>JavaScript to JSON File</title>
+  </head>
+  <body>
+    <script>
+        const product={
+          name : 'Shirt',
+          'Item Deliver Date' : '25-2-2024',
+          ratings:{
+             stars: 4,
+             count: 32
+          }};
+
+    console.log(product);
+    console.log(`Name of the Product   :${product.name}`);
+    console.log(`Product Delivery Date :${product['Item Deliver Date']}`);
+    console.log(`Stars  :${product.ratings.stars}`)
+    console.log(`Count  :${product.ratings.count}`);
+
+
+
+    console.log(`JSON      :${JSON.stringify(product)}`);
+    let json=JSON.stringify(product);
+    console.log(`Type of JSON File        :      ${typeof JSON.stringify(product)}`);
+    console.log(`Type of JavaScript File  :${JSON.parse(json)}`);
+
+    </script>
+  </body>
+</html>

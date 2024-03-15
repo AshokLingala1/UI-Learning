@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+  </head>
+  <body>
+    <h1>Products</h1>
+    <button onclick="
+      console.log(`Cart Quantity = ${cartQuantity}`);
+     
+      ">Show the Cart</button>
+    
+    <button onclick="
+      cartQuantity++;
+      //console.log(alert('Added'));
+      console.log(`Item is added to the cart. Cart Quantity = ${cartQuantity}`);
+        ">Add to Cart</button>
+  
+    <button onclick="
+    cartQuantity+=2;
+    console.log(`Items are added to the cart. Cart Quantity = ${cartQuantity}`);
+    ">+2</button>
+    
+    <button onclick="
+    cartQuantity+=3;
+    console.log(` Items are added to the cart. Cart Quantity = ${cartQuantity}`);
+    ">+3</button>
+    
+    <button onclick="
+    cartQuantity+=4;
+    console.log(`${4} Items are added to the cart. Cart Quantity = ${cartQuantity}`);
+    ">+4</button>
+    
+    <button onclick="
+    cartQuantity+=5;
+    console.log(`${5} Items are added to the cart. Cart Quantity = ${cartQuantity}`);
+    ">+5</button>
+
+    <button onclick="
+    cartQuantity=0;
+    console.log(`Cart has been Reseted. Cart Quantity = ${cartQuantity}`);
+    ">Clear the cart</button>
+
+    <button onclick="
+    cartQuantity--;
+    console.log(`One Item is Removed. Cart Quantity = ${cartQuantity}`);
+    ">-1</button>
+
+    <button onclick="
+    cartQuantity-=2;
+    console.log(`Two Items are Removed. Cart Quantity = ${cartQuantity}`);
+    ">-2</button>
+
+    <button onclick="
+    cartQuantity-=3;
+    console.log(`Three Items are Removed. Cart Quantity = ${cartQuantity}`);
+    ">-3</button>
+
+    <button onclick="
+    cartQuantity=0;
+    console.log(`Cart has been Reseted. Cart Quantity = ${cartQuantity}`);
+    ">Clear the cart</button>
+    <br>
+    <button onclick="
+      calculation='1';
+        console.log(calculation)
+        ">1</button>
+        <button onclick="
+      calculation='2';
+        console.log(calculation)
+          ">2</button>
+          <button onclick="
+      calculation='3';
+        console.log(calculation)
+            ">3</button>
+  </body>
+  <script>
+    let cartQuantity=0;
+    let calculation=0;
+  </script>
+</html>
