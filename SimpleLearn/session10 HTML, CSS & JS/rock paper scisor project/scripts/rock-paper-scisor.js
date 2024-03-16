@@ -7,6 +7,35 @@ let score=JSON.parse(localStorage.getItem('score')) || {
 
   updateScoreElement();
 
+  let isAutoPlaying = false;
+  let intervalId;
+
+  function autoPlay(){
+    if (!isAutoPlaying) {
+      intervalId = setInterval(() =>{
+        const playerMove = getComputerMove();
+        playGame(playerMove);
+      }, 1000)
+      isAutoPlaying = true;
+    } else {
+      clearInterval(intervalId);
+      isAutoPlaying = false;
+    }
+  }
+
+document.querySelector('.js-rock-button').addEventListener('click',()=>{
+  playGame('rock');
+});
+document.querySelector('.js-paper-button').addEventListener('click',()=>{
+  playGame('paper');
+});
+document.querySelector('.js-scisor-button').addEventListener('click',()=>{
+  playGame('scisor');
+});
+document.querySelector('.js-auto-play').addEventListener('click',()=>{
+  autoPlay();
+});
+
 function playGame(playerMove){
   const ComputerMove = getComputerMove();
   let result='';
