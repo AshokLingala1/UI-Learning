@@ -75,7 +75,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         quantity:1
       });
     }
+
+    let cartQuantiy=0;
+    cart.forEach((item) =>{
+      cartQuantiy += item.quantity;
+    });
+    
+    console.log(cartQuantiy);
     console.log(cart);
 
+    document.querySelector('.js-cart-quantity').innerHTML=cartQuantiy;
   });
 });
