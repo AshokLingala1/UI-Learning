@@ -1,3 +1,3 @@
-import { renderOrderSummary } from "./checkout/ordersummary";
+import { renderOrderSummary } from "./checkout/ordersummary.js";
 
 renderOrderSummary();
