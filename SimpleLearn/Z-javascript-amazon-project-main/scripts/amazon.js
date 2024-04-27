@@ -3,8 +3,9 @@ import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
 let productsHTML = '';
+
 products.forEach((products) =>{
-  productsHTML +=`
+  productsHTML += `
       <div class="product-container">
       <div class="product-image-container">
         <img class="product-image"
@@ -19,12 +20,12 @@ products.forEach((products) =>{
         <img class="product-rating-stars"
           src="images/ratings/rating-${products.rating.stars*10}.png">
         <div class="product-rating-count link-primary">
-          87
+          ${products.rating.count}
         </div>
       </div>
 
       <div class="product-price">
-        $${(formatCurrency(products.priceCents))}
+        $${formatCurrency(products.priceCents)}
       </div>
 
       <div class="product-quantity-container">
@@ -52,7 +53,7 @@ products.forEach((products) =>{
       <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${products.id}">
         Add to Cart
       </button>
-    </div>`
+    </div>`;
     
 });
 
@@ -61,9 +62,11 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 function updateCartQuantity(){
   let cartQuantiy=0;
+
   cart.forEach((cartItem) =>{
     cartQuantiy += cartItem.quantity;
   });
+
   document.querySelector('.js-cart-quantity').innerHTML=cartQuantiy;
 }
 
