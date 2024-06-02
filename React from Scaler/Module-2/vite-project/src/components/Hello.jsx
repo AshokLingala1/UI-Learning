@@ -1,8 +1,8 @@
 import React from 'react'
 
-function Hello(props) {
+function Hello({name,phone}) {
   return (
-    <h1>Hello From React! {props.name} {props.phone}</h1>
+    <h1>Hello From React! {name} {phone}</h1>
   )
 }
 
