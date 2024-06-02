@@ -1,0 +1,57 @@
+<!-- This Application Only Uses CDN Links, This is actually out dated !-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Hello world</title>
+  </head>
+  <body>
+   
+
+    <div id="root">
+      <!-- <h1>Hello from Html</h1>
+      <div id="parent">
+        <div id="child">
+          <h1 id="greeting1">Hello from React</h1>
+          <h2 id="greeting2">Hello from React</h2>
+        </div>
+      </div> -->
+    </div>
+    <!-- <script>
+      const message = document.createElement('h1');
+      message.innerHTML='Hello from JavaScript';
+
+      const root= document.getElementById('root');
+      root.appendChild(message);
+    </script> -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+
+    <!-- <script>
+      const message = React.createElement('h1',{},'Hello From React')
+      const root = ReactDOM.createRoot(document.getElementById('root'))
+      root.render(message);
+    </script> -->
+
+    <script>
+      const message = React.createElement(
+        "div",
+        { id: "parent" },
+        React.createElement("div", { id: "child" }, [
+          React.createElement("h1", { id: "greeting1" }, 'Hello From React'),
+          React.createElement("h2", { id: "greeting2" }, 'Hello from React'),
+        ])
+      );
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(message);
+    </script>
+  </body>
+</html>
