@@ -7,7 +7,8 @@ function App() {
   return (
     <>
     <Hello name='Ashok' phone='9390941168'/>
-    
+    <Hello name='Ajay' phone='7093724313'/>
+    <Hello name = 'Nagendra' phone='9505815438'/>
     </>
   )
 }
