@@ -1,19 +1,19 @@
-import React from 'react'
-import Todo from './Todo'
+import React from "react";
+import Todo from "./Todo";
 
-function TodoContainer({todos}) {
+function TodoContainer({ todos, toggleComplete, deleteTodo }) {
   return (
-    <div>
-      <div className="todo-container">
-        {todos.map((todo)=>{
-          return(
-            <Todo key={todo} todo={todo}/>
-          )
-        })}
-        
-      </div>
+    <div className="todo-container">
+      {todos.map((todo) => (
+        <Todo
+          key={todo.id}
+          todo={todo}
+          toggleComplete={toggleComplete}
+          deleteTodo={deleteTodo}
+        />
+      ))}
     </div>
-  )
+  );
 }
 
-export default TodoContainer
+export default TodoContainer;

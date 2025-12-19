@@ -1,6 +1,9 @@
 import { cart,addToCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+import { loadFromStorage } from '../data/cart.js';
+
+loadFromStorage();
 
 let productsHTML = '';
 
@@ -60,9 +63,9 @@ products.forEach((products) =>{
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 
-function updateCartQuantity(){
+export function updateCartQuantity(){
+  
   let cartQuantiy=0;
-
   cart.forEach((cartItem) =>{
     cartQuantiy += cartItem.quantity;
   });
@@ -70,6 +73,7 @@ function updateCartQuantity(){
   document.querySelector('.js-cart-quantity').innerHTML=cartQuantiy;
 }
 
+updateCartQuantity()
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click',() => {
    const productId= button.dataset.productId;

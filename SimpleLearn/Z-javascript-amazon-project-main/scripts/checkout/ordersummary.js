@@ -26,14 +26,12 @@ export function renderOrderSummary() {
     const dateString = deliveryDate.format(
       'dddd, MMMM D'
     );
-
     cartSummaryHTML += `
       <div class="cart-item-container
         js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
           Delivery date: ${dateString}
         </div>
-
         <div class="cart-item-details-grid">
           <img class="product-image"
             src="${matchingProduct.image}">
@@ -52,7 +50,7 @@ export function renderOrderSummary() {
               <span class="update-quantity-link link-primary">
                 Update
               </span>
-              <span class="delete-quantity-link link-primary js-delete-link
+              <span class="delete-quantity-link link-primary js-delete-link ${cartF()}
               js-delete-link${matchingProduct.id}" data-product-id="${matchingProduct.id}">
                 Delete
               </span>
@@ -69,6 +67,13 @@ export function renderOrderSummary() {
       </div>
     `;
   });
+
+  
+
+  function reloadPage(){
+    location.reload();
+  }
+
 
   function deliveryOptionsHTML(matchingProduct, cartItem) {
     let html = '';
@@ -112,6 +117,20 @@ export function renderOrderSummary() {
     return html;
   }
 
+  cartF();
+  
+  
+  
+function cartF(){  
+    let cartQ=0;
+    cart.forEach((cartItem) =>{
+      cartQ += cartItem.quantity;
+    });
+    document.querySelector('.js-cartQuantity').innerHTML=cartQ;
+    console.log(cartQ);
+    return cartQ;
+  }
+
   document.querySelector('.js-order-summary')
     .innerHTML = cartSummaryHTML;
 
@@ -125,7 +144,7 @@ export function renderOrderSummary() {
           `.js-cart-item-container-${productId}`
         );
         container.remove();
-
+        cartF();
         renderPaymentSummary();
       });
     });
